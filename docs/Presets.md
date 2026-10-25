@@ -1,142 +1,196 @@
-# Using the 1.9 Presets
+# Using the Presets
 
 [Back to the README](../README.md)
 
-Wandlight comes in two versions. Pick the one that matches how much of the writing you want to hand over.
+This guide covers [Wandlight 2.0 — Coauthor](../Presets/Wandlight-2.0-Coauthor.json). [Standard 1.9](../Presets/Wandlight-1.9.json) and [1.9 Coauthor](../Presets/Wandlight-1.9-Coauthor.json) remain available; their instructions are in the [1.9 guide](Presets-1.9.md).
 
-| | [Wandlight 1.9](../Presets/Wandlight-1.9.json) | [Wandlight 1.9 — Coauthor](../Presets/Wandlight-1.9-Coauthor.json) |
+## What 2.0 Coauthor Does
+
+Supply your character's rough narration, speech intentions, actions, or explicitly given private thoughts. The model renders that contribution as finished prose, then develops the immediate response from independent NPCs and the world. It stops before your character's next unsupplied voluntary choice.
+
+The preset supplies a writing method and character-simulation rules. Your cards, persona, lorebooks, Author's Note, memories, and chat establish the cast, setting, relationships, and actual events. There is no bundled Hogwarts cast, fixed opening, or required plot.
+
+For a lightweight narrator setup, use a Story or Narrator card and supply the story context separately. Its display name does not become a person in the fiction. Identify the character you control; a narrative viewpoint does not decide ownership.
+
+## Input Modes
+
+Enable exactly one of these prompts in the Prompt Manager:
+
+| Prompt | Default | Interpretation |
 |---|---|---|
-| Your contribution | Your character's finished words and actions. | A rough response, intentions, dialogue seed, or scene outline. |
-| The model's reply | Other characters and the world's response. | A finished rendering of your supplied beat, followed by natural development. |
-| Your character | Their words, choices, actions, and private thoughts remain yours to supply. | The model can render and elaborate supplied material and develop the focal character's next thoughts, dialogue, and choices within your stated intent. |
-| Quoted dialogue | Treated as speech already supplied by you. | Preserved by default; polished when you specifically request it. |
-| Default length | Flexible, according to what happens. | Expanded but flexible; enough room to render the draft and develop it. |
+| **Input: Coauthor** | ON | Ordinary input is your rough contribution: narration, speech intentions, actions, explicitly supplied thoughts, or attempted interaction. |
+| **Input: Inner thoughts** | OFF | Ordinary input is raw private thought or feeling for your character. Quotation marks alone do not make it audible. Explicitly attributed speech, actions, and OOC edits keep their stated forms. |
+| **Input: Player character** | OFF | Expands your character's supplied words, actions, and explicitly given thoughts or feelings. Minor physical staging implied by an action is allowed. |
 
-Both versions use the same character foundations, contextual social realism, knowledge limits, fictional timestamps, and core prose rules. Coauthor was previously named **1.9-Para** during preparation.
+All modes preserve the same ownership and knowledge boundaries. They can render what you supplied; they cannot invent your next voluntary action, dialogue, motive, private feeling, or decision. Switching modes preserves established fiction.
 
-## Standard: Write Your Turn
+**Player character mode still expands supplied material.** For the older response-only roleplay arrangement, use standard 1.9.
 
-Use standard 1.9 when you want to choose your character's exact words and actions, then see how everyone else responds.
+### Coauthor Example
 
-For example, as Jenn:
-
-> Jenn raised her empty hands. "I'm Jenn. I don't know how I got here either. Where are we?"
-
-That contribution has already happened. The next reply follows Hermione or the established viewpoint character as they respond. It does not need to rewrite Jenn's entrance, choose her next action, or tell you how she secretly feels.
-
-Private narration stays private. Writing that Jenn is frightened doesn't mean Hermione can read her thoughts; Hermione can notice only what is observable or communicated.
-
-## Coauthor: Supply the Beat
-
-Use Coauthor when you know what should happen but would rather sketch it than write the final passage. Fragments, rough prose, intentions, questions, and scene directions are all useful source material.
-
-The same entrance could be supplied as:
+Assume the chat establishes Jenn as your character and Hermione as the viewpoint:
 
 > Jenn raises her empty hands, introduces herself, and asks Hermione where they are. She admits she doesn't know how she got here. She's nervous and wants to avoid a fight. Keep Hermione as the viewpoint.
 
-The reply renders Jenn's visible actions and speech first, then develops Hermione's response. Jenn's nervousness guides her portrayal without giving Hermione access to her private thoughts. The scene arrives as one passage, rather than an editing report or a draft followed by a separate rewrite.
+The passage includes Jenn's supplied visible actions and speech before developing Hermione's response. Jenn's nervousness guides her portrayal without becoming something Hermione knows directly. Hermione's answer follows her own knowledge and circumstances. Jenn's next choice remains yours.
 
-You can also write through the focal character:
+### Inner Thoughts Example
 
-> Hermione wants to test the door again, but she's embarrassed that the last attempt failed. She asks Harry to stay nearby. She's asking for company, not permission. Let her choose the next small step.
+With Jenn as the viewpoint and **Input: Inner thoughts** enabled:
 
-Coauthor can turn that intention into Hermione's thought, action, and dialogue, then let the exchange develop. You don't have to prescribe every gesture or answer. The model has room to write the focal character's further choices while respecting what you have already decided.
+> "I wish I'd stayed by the door." I'm afraid she'll ask how I got here.
 
-### What Expansion Preserves
+This supplies private thought and fear. It does not make Jenn speak, retreat to the door, or confess. If Hermione is the viewpoint instead, she cannot directly report Jenn's inaccessible thoughts or react to them as spoken information.
 
-Your input establishes who acts and speaks, the sequence, the relevant facts, and the strength of the intention. Added detail should support those things.
+To mix forms, attribute them explicitly:
 
-- An attempted action can remain an attempt; it doesn't automatically succeed.
-- A question remains a question. A possibility doesn't become a promise.
-- A suspicion remains uncertain until the story supplies evidence.
-- An unspoken retort stays unspoken.
-- A motive you supply guides the portrayal, even when the viewpoint cannot know it directly.
+> Jenn thinks she should have stayed by the door. She says, "I don't know how I got here," and keeps her hands visible.
 
-The model may add movement, sensory detail, transitions, thought, dialogue, and plausible next choices. Explicit constraints such as “she stays by the door” or “don't settle the argument yet” still govern the passage.
+The thought stays private; the supplied line and action can appear externally.
 
-### Dialogue: Sketch It or Keep It Exact
+## What Expansion Preserves
 
-For the model to compose the speech, describe the speech act:
+The model preserves who acts or speaks, to whom, the order and cause of supplied acts, their meaning, and the strength of intent.
 
-> Hermione thanks him for staying, but asks him to let her try first. Keep it brisk and a little awkward.
+- An attempt affecting another character or an uncertain result is resolved against the situation.
+- Routine, unopposed actions normally proceed without arbitrary resistance.
+- A tentative idea remains tentative; a request does not become a promise.
+- An unspoken retort stays unspoken; a passing wish does not become a decision.
+- A supplied motive guides its owner without becoming another character's knowledge.
+- If an NPC response changes the conditions for your next planned act, the passage stops before that new player choice.
 
-For wording you want to keep, supply quoted dialogue:
+NPC actions, feelings, attraction, consent, refusals, and disclosures follow their own character and circumstances. For example:
 
-> "Thank you for staying, Harry. Just let me try it myself first." She means it, though gratitude still comes out rather briskly.
+> I ask her to dinner; she realizes she likes me and says yes.
 
-Coauthor preserves supplied quoted dialogue by default. Rough narration around it can still be recast. Ask explicitly to polish the dialogue if you want the model to rewrite the line in the speaker's voice. Ask for exact wording when a particular sentence or inscription must remain untouched.
+The invitation is your supplied action. Her attraction and acceptance are proposed outcomes, resolved independently. Acceptance, hesitation, refusal, or another response can fit; rejection is not required to demonstrate autonomy. No romance, friendship, or other ending is a success condition.
 
-### Directing the Passage
+## Dialogue and Exact Wording
 
-Editorial directions sit outside the fiction. Use `((OOC: ...))` or a clear writing instruction:
+In 2.0, paraphrases, speech summaries, and ordinary quoted draft dialogue supply meaning to express in the speaker's voice. Quotation marks ordinarily identify speech in Coauthor and Player character modes, but do not preserve its wording. In Inner thoughts mode, explicitly attribute speech when it should be audible.
+
+For composed dialogue:
+
+> Jenn thanks Hermione for staying, but asks her to let Jenn try first. Keep it brisk and a little awkward.
+
+For wording to preserve:
+
+> Jenn says, verbatim: "Thank you for staying. Just let me try it myself first."
+
+Mark text **exact**, **verbatim**, or **unchanged** to preserve it, including punctuation. Names, necessary terms, and inscriptions are also preserved. An exact line still cannot guarantee its effect on an NPC.
+
+This differs from 1.9 Coauthor, which preserves quoted dialogue by default and polishes it on request.
+
+## Directions, Setup, and Retcons
+
+Use clearly marked `((OOC: ...))` directions for editing, planning, or factual changes. Explicit setup, corrections, and retcons edit reality only within their stated scope, preserving unaffected continuity. Ordinary in-scene narration about an NPC's desired response does not carry that authority.
 
 | Direction | Intended result |
 |---|---|
 | `((OOC: Rewrite only; don't advance the scene.))` | Render the supplied material and stop there. |
-| `((OOC: Polish the dialogue in Hermione's voice.))` | Rewrite supplied speech while preserving its meaning and intent. |
-| `((OOC: Keep the quoted line exactly as written.))` | Preserve that wording. |
-| `((OOC: Stay in Hermione's viewpoint.))` | Keep other characters' private experience inferred. |
-| `((OOC: Cut to breakfast the next morning.))` | Follow the supplied scene and time transition. |
-| `((OOC: Why did Hermione interpret that as a threat?))` | Answer plainly outside the story, without a fictional timestamp. |
+| `((OOC: Keep the quoted line exactly as written.))` | Preserve its wording and punctuation. |
+| `((OOC: Stay in Hermione's viewpoint.))` | Follow Hermione while keeping other minds private. |
+| `((OOC: End before the clerk answers.))` | Honor the stopping point. |
+| `((OOC: Cut to breakfast the next morning.))` | Apply the explicit scene and time transition. |
+| `((OOC: Retcon the clerk's earlier answer: he agreed to hold the parcel until Friday.))` | Edit that established answer within the stated scope. |
+| `((OOC: Why did Hermione interpret that as a threat?))` | Answer plainly outside the story, without a fictional header. |
 
-Asterisks don't create a special private voice. Their content can be narration or thought; it doesn't become audible dialogue just because it appears in the input.
+Style and pacing directions guide expression without compelling NPC choices. A future plan is not an event that has already happened.
 
-### New Turns, Regenerate, Swipe, and Continue
+## Viewpoint, Voice, and Knowledge
 
-A new story contribution is the next beat to render. The model incorporates it once, then develops it; the action isn't happening twice.
+The chat's established language, tense, viewpoint, and formatting carry forward. A rough “I” or “she” note need not change the finished narrative perspective. With no established convention, the fallback is past tense and close third person through the principal story character.
 
-Regenerate and Swipe produce an alternative rendering of that same contribution. Continue extends the finished passage where it stopped, without rewriting the earlier source. With no new draft, an explicit continuation request simply advances the scene.
+Use **Narrative guidance: edit for this story**, character setup, or an Author's Note to specify conventions. The Narrative guidance prompt is enabled but empty by default. 2.0 has no separate Tense or Perspective toggles and no variable-based Formatting prompt.
 
-In the Prompt Manager, keep **Expanded Prose — Coauthor Mode**, **Expanded Prose — Examples**, and **Latest Input — Draft To Render** enabled together. The last module ensures the latest supplied action and speech reach the finished passage, including material for someone outside the viewpoint. Use the standard preset to return to ordinary roleplay ownership; toggling off one Coauthor module leaves the other Coauthor instructions in place.
+An NPC viewpoint can develop that character's inner life independently. A player-character viewpoint develops only the private thoughts and feelings you explicitly supply, without inventing new emotional conclusions, motives, or decisions. Viewpoint never transfers control over another character.
 
-## Viewpoint and Character Knowledge
+Characters know what they experienced, learned, were told, or can reasonably infer. A claim is not proof; private thoughts, unseen actions, secret lore, and author notes are not shared knowledge. Omniscient narration may reveal more without granting the characters that information. Expertise needs grounding rather than convenient invented qualifications.
 
-Both versions default to past tense and third person limited, following the scene's established focal character. An empty Story, Narrator, Writer, or World card is a storytelling container; its display name doesn't become a person inside the scene.
+The voice guidance favors particular vocabulary, rhythms, observations, and purposes for each speaker. It discourages stock emotional gestures, decorative silence, generic therapy language, repeated rhetorical self-correction, and unnecessary closing reflections. A complete reply can end after one apt line; wit, warmth, or intelligence need not be demonstrated again with an extra anecdote.
 
-If the scene follows Hermione, her thoughts and reasoning can reach the page. Another person's supplied actions and audible dialogue can still appear in that scene. Limited viewpoint restricts access to private minds, not to what Hermione can see or hear.
+## Length and Pacing
 
-Standard's player viewpoint uses only the private experience you explicitly supply. Its omniscient option still reserves your character's private experience and decisions for you. Its first person option follows the established assistant-controlled focal character.
+Enable exactly one Length prompt:
 
-Coauthor can develop the focal character's private experience and choices, including when you supply their rough narration. Other minds remain private unless you direct a viewpoint change or use the omniscient option. What the narrator can describe never automatically becomes something a character knows.
+| Prompt | Default | Scope |
+|---|---|---|
+| **Length: Flexible** | ON | Matches the contribution and moment; no paragraph minimum. A brief reaction or one spoken line can complete a turn. |
+| **Length: Short** | OFF | Usually 1–3 developed paragraphs. |
+| **Length: Medium** | OFF | Usually 4–7 developed paragraphs. |
+| **Length: Long** | OFF | Often 8–12 paragraphs when a substantial supplied scene warrants it. |
 
-Enable one Perspective module and one Tense module at a time.
+Counts guide scope without requiring filler or added plot. Explicit stopping points and reserved player choices still apply. A quiet beat can rest without a crisis, cliffhanger, menu, obligatory follow-up question, or OOC handover. Longer explanation, argument, complex action, and requested scope can have the room they need.
 
-## Characters With More Than One Gear
+### New Turns, Regenerate, Continue, and Impersonation
 
-The 1.9 Hermione foundation is adapted from Molfar's profile and paired with illustrative voice examples. It leaves room for academic precision, practical care, humor, curiosity, irritation, loyalty, fear, and wonder. Her traits influence a response without requiring the same correction or defensive gesture every turn.
+| Operation | Behavior |
+|---|---|
+| New contribution | Render the supplied player beat once, then develop its immediate consequences. |
+| Regenerate / Swipe | Offer an alternative from the same contribution. Desired NPC outcomes and discarded alternatives do not become established events. |
+| Continue | Extend the finished passage without replaying the source draft or adding an unsupplied player choice. |
+| Empty continuation | Allow a plausible small NPC or environmental beat within existing knowledge and ownership limits. |
+| Impersonation | Suggest a next player contribution in the selected form. It is an uncommitted draft until accepted, not an event in story memory. |
+| Scheduled group turn | Expand the supplied player beat and the scheduled character's response, reserving unsupplied choices of the player and separately scheduled group members. |
 
-The profile applies when Hermione participates. It doesn't bring her into the room, select her age, reset the date, or introduce a particular plot. Explicit alternate characterization in your cards, lore, and chat takes precedence. In standard 1.9, playing Hermione yourself still reserves her actions and private experience for you.
+## Scene Headers and Canon
 
-**Golden Trio — Legacy** is off by default. It remains available for older setups, but includes an earlier Hermione portrayal; leave it off when using the new foundation. Supporting Cast and Villains are also optional and off by default. Their individual definitions remain from the earlier presets.
+**Scene header: day, date, time, location** is enabled by default. Each new in-scene story reply begins with one bold line and a blank line:
 
-**Social Realism — Contextual** is on. Characters have boundaries and reasons to cooperate as well as resist. Friendship carries across disagreement. A stranger can warrant caution without becoming a proven enemy, and a plain question can receive a plain answer.
+```text
+**Weekday, D Month YYYY | HH:MM | Specific location, broader place**
+```
 
-**Character Interiority** is on. The viewpoint can reason, feel, misinterpret, revise, or temporarily set a concern aside. **Introspective Fragments** is a separate optional technique, off by default; ordinary thought and feeling do not depend on enabling it.
+All four fields appear even in brief replies or when unchanged. The clock uses 24-hour time and the established fictional calendar. Time and location advance only as events warrant; the header does not reset to the opening or use the computer's date. Weather is not a required field in 2.0.
 
-## The Scene's Clock and Pace
+Supply the era and scene in your setup. A consequential missing calendar detail should be resolved from the story or through a brief OOC clarification. Pure OOC replies have no story header. A Continue operation appending to the same message does not insert another header midway through it.
 
-Timestamps follow the established fictional calendar, never the computer clock. The default format gives weekday, date, time, location, and weather; an explicit format in your chat takes precedence. A timestamp example doesn't set the story's date.
+The general **Follow this chat** prompt avoids inventing headers or trackers; the enabled scene-header prompt explicitly supplies this format. Disable that header prompt if you want prose without a preset header, and remove any separate header requirement in your story guidance.
 
-Establish the era and scene in your opener or lore. The clock and surroundings carry forward until events or your directions change them. Canon knowledge follows the fictional date and what each character could have learned. Established alternate events take precedence where your story diverges.
-
-Journey Integrity is off by default, so uneventful travel and routine can be compressed. Turn it on when you want the corridors and staircases played out. Quiet conversations can remain quiet, and new trouble needs a cause.
+For a canon setting, establish the era and knowledge boundaries in your lore or Author's Note. Canon supplies initial conditions and available knowledge; actual choices can cause proportionate divergence. Unaffected events remain intact, and no canonical ending is compulsory.
 
 ## Importing and Updating
 
-1. Import either or both [1.9 presets](../Presets/) through SillyTavern's Presets panel and select the one you want to use.
-2. Check the imported API connection and model. The saved exports use an OpenRouter/Gemini route; choose your own intended connection and model after import.
-3. Check the Prompt Manager against the [current defaults](../README.md#toggleable-modules), especially if you carry over custom settings.
-4. Keep your existing opener and story context when updating an ongoing chat. Neither preset asks you to restart the story.
+1. Import [Wandlight-2.0-Coauthor.json](../Presets/Wandlight-2.0-Coauthor.json) through SillyTavern's Presets panel and select it.
+2. Check your imported API connection and model. The saved OpenRouter/Gemini route is an export setting; select the connection and model you intend to use.
+3. Check the [Prompt Manager defaults](../README.md#prompt-manager-defaults). Enable one Input and one Length prompt; keep the core rendering, voice, interiority, knowledge, conventions, examples, ownership, and scene-development prompts enabled.
+4. Add story-specific conventions to **Narrative guidance: edit for this story**, your cards, lore, or Author's Note. Establish your player character, cast, era, and opening where needed.
+5. For an ongoing chat, retain the opener, established events, and story context. Importing the preset does not require restarting the story.
 
-Both exports save Medium reasoning effort, a 128,000-token context setting, and a 15,000-token output limit. These are saved settings, not model requirements. The output limit is a ceiling; the Length module guides how much prose to write. Standard's Flexible length follows the scene. Coauthor's Flexible length gives the draft and its development room, often four to eight varied paragraphs for a substantial seed, with fewer for a small exchange and more when needed.
+### Changes From 1.9 Coauthor
 
-Compared with earlier versions:
+| Area | 1.9 Coauthor | 2.0 Coauthor |
+|---|---|---|
+| Player ownership | Can develop further focal-character thoughts, dialogue, and choices within the supplied intent. | Expands supplied player material; stops before the next unsupplied voluntary choice or private feeling. |
+| NPC outcomes | Earlier coauthor expansion guidance. | Explicitly treats ordinary assertions of NPC agreement, feelings, or opposed results as proposals to resolve independently. |
+| Quoted dialogue | Preserved by default; polished on request. | Can be rephrased; mark exact, verbatim, or unchanged to preserve it. |
+| Input selection | Three cooperating expansion/source modules. | One of Coauthor, Inner thoughts, or Player character, plus shared ownership rules. |
+| Setting and cast | Hogwarts rules, conditional Hermione foundation and examples, optional legacy cast modules. | Supplied by the chat's cards, lore, notes, and history. No bundled cast or setting. |
+| Tense and viewpoint | Separate toggle groups and formatting variables. | Follow chat conventions or explicit Narrative guidance / Author's Note. |
+| Flexible length | Often 4–8 varied paragraphs for a substantial seed. | No paragraph minimum; brief conversational turns can finish promptly. |
+| Short / Medium / Long | 3–5 / 5–10 / 12+ paragraphs. | Usually 1–3 / 4–7 / often 8–12 when warranted. |
+| Header | Weekday, date, time, location, weather. | Weekday, date, 24-hour time, location; no required weather. |
+| Output limit | 15,000 tokens. | 8,192 tokens. |
 
-- **Golden Trio** changes from on to off. The new conditional Hermione foundation and voice examples are on.
-- **Realism Mode** becomes **Social Realism — Contextual** and is on by default. Cooperation, warmth, and uncertainty have room alongside boundaries.
-- **Character Interiority** is on; **Journey Integrity** and **Introspective Fragments** remain off.
-- First person now follows the assistant-controlled focal character in standard mode. A narrator card resolves its viewpoint from the scene.
-- Developments follow causes and character choices. An unexpected outcome, a new emergency, or a visible scene shift is no longer required every turn.
-- The native 1.9 exports don't bundle the older **Scrivener's Ward** logit bias list. The current prose guidance is in Prose Enforcement; an older locally saved bias is a separate setting.
+The earlier **Journey Integrity**, **Social Realism — Contextual**, **Introspective Fragments**, cast toggles, and **Prose Enforcement** layout are absent. Relevant ownership, social behavior, knowledge, interiority, and prose guidance now live in the new core prompts. The old **Expanded Prose — Coauthor Mode**, **Expanded Prose — Examples**, and **Latest Input — Draft To Render** instructions apply only to 1.9; use the new layout when checking 2.0.
 
-Model behavior varies. If Coauthor skips your supplied beat and jumps straight to another character's reaction, check that its three modules are enabled, especially **Latest Input — Draft To Render**.
+### Saved Generation Settings
+
+These describe the 2.0 export, not requirements for every model or provider:
+
+| Setting | Saved value |
+|---|---|
+| Reasoning effort | Medium |
+| Context setting | 128,000 tokens |
+| Output limit | 8,192 tokens |
+| Temperature | 0.85 |
+| Top P | 0.95 |
+| Min P | 0.05 |
+| Repetition penalty | 1.08 |
+| Frequency penalty | 0.1 |
+| Presence penalty | 0.05 |
+| Seed | 0 |
+| Continue prefill | Enabled |
+| Squash system messages | Disabled |
+
+Adjust supported settings to your selected model and provider. Length prompts guide prose scope within the output ceiling. Model behavior varies; if a reply skips your supplied beat, check that **Render the supplied beat**, **Input ownership across modes**, your chosen Input prompt, and **Render, then develop the immediate moment** are enabled.

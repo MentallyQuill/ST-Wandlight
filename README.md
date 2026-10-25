@@ -2,7 +2,9 @@
 
 # Wandlight
 
-A featherweight preset for SillyTavern HP roleplay & fanfiction.
+A featherweight preset for character-driven roleplay & fanfiction, from Hogwarts to your own setting.
+
+**[Wandlight 2.0 — Coauthor](Presets/Wandlight-2.0-Coauthor.json)** turns your rough contribution into finished prose, then lets the other characters respond independently. You supply your character's choices; the model gives them expression and develops the immediate scene.
 
 ## Getting Started
 
@@ -12,164 +14,119 @@ Pick the version that fits how you write, then import it via SillyTavern's **Pre
 
 | Preset | How You Play |
 |---|---|
-| [**Wandlight 1.9**](Presets/Wandlight-1.9.json) | Write your character's words and actions. The model plays the other characters and the world. |
-| [**Wandlight 1.9 — Coauthor**](Presets/Wandlight-1.9-Coauthor.json) | Supply a rough response, a few intentions, or a scene outline. The model turns it into finished prose and carries the scene forward in character. |
+| [**Wandlight 2.0 — Coauthor**](Presets/Wandlight-2.0-Coauthor.json) | Supply rough narration, dialogue intentions, actions, or private thoughts for your character. The model renders the supplied beat and the world's response, stopping before your next unsupplied choice. |
+| [Wandlight 1.9](Presets/Wandlight-1.9.json) | Write your character's finished words and actions. The model plays the other characters and the world, with bundled Hogwarts foundations. |
+| [Wandlight 1.9 — Coauthor](Presets/Wandlight-1.9-Coauthor.json) | The earlier Hogwarts-focused Coauthor, with broader permission to develop the focal character's next choices. |
 
-Both share the same Hogwarts foundations, character logic, and prose rules. Coauthor gives the model more room to write the passage with you.
-
-> Reasoning effort is set to Medium by default. Adjust it to your model and scene; more thinking can mean a longer wait, without necessarily making an ordinary conversation better.
-
-<div align="left"><img src="Images/reasoning-effort.jpg" width="400"></div>
-
+The rest of this README describes **2.0 Coauthor**. For the older modules and behavior, see the [1.9 guide](docs/Presets-1.9.md).
 
 ### 2. Pick a Model
 
-Wandlight is model-agnostic, though prose quality, character voice, and recall vary. Your chosen model does the writing; the preset gives it direction.
+Your chosen model does the writing; the preset gives it direction. After importing, check your API connection and select the model you intend to use. The export's saved OpenRouter/Gemini choice is not a requirement.
 
-The exports include saved connection and model settings. After importing, check your API connection and select the model you intend to use. The export's saved choice is not a requirement.
+Reasoning effort is saved as Medium, with a 128,000-token context setting and an 8,192-token output limit. Adjust these to your model and scene. The output limit is a ceiling, not a target length.
 
-### 3. Create a Story Card
+<div align="left"><img src="Images/reasoning-effort.jpg" width="400"></div>
 
-Make a new character card — call it "Story," "Narrator," or "Hogwarts." Leave description, personality, and scenario **empty**.
+### 3. Supply Your Story
 
-> *Compatible with Character Cards, but designed for lightweight use without.*
+2.0 supplies no cast, setting, opening, or predetermined plot. Add your character cards, persona, lore, and opening scene, or keep a lightweight Story/Narrator card and establish that context in its setup, your Author's Note, or the chat. Make clear which character you control.
 
-A narrator card is the storyteller, not another person in the room. If the scene follows Hermione, the default viewpoint follows Hermione. Your character keeps their own name and place in the story.
+For Hogwarts stories, the [Hermione openers](Openers/Hermione_openers.md) are still available. Supply the era, relevant character information, and any canon boundaries yourself; 2.0 does not include the 1.9 Hermione, Golden Trio, Supporting Cast, or Villains modules.
 
-### 4. Set Your Opening Scene
+Establish the fictional date, time, and location for the enabled scene header. For an ongoing story, keep its existing context and continuity.
 
-Pick an opener from [Openers/](Openers/Hermione_openers.md) and paste it into the card's **First Message** field, or write your own. If writing your own:
+### 4. Choose Input and Length
 
-> *Create a SillyTavern story opener in the prose style of Harry Potter: [scene description] (3rd person limited)*
+In the Prompt Manager, enable **exactly one Input prompt** and **exactly one Length prompt**. The defaults are **Input: Coauthor** and **Length: Flexible**.
 
-Give the opener a place, a fictional date or era, and someone to follow. Neither preset forces a starting scene, a player identity, or Hermione's presence.
+| Input Mode | How It Reads Your Contribution |
+|---|---|
+| **Coauthor** (default) | Rough narration, dialogue intentions, actions, and explicitly supplied thoughts become a finished scene beat. |
+| **Inner thoughts** | Ordinary input is your character's private thought or feeling. Quotation marks alone do not make it spoken; explicitly supplied speech and actions keep their form. |
+| **Player character** | Expands your character's supplied words, actions, and explicitly given thoughts or feelings within your stated intent. |
 
-<div align="center"><img src="Images/divider.jpg" width="800"></div>
+All three modes reserve your next unsupplied voluntary action, dialogue, decision, and private feeling for you. Switching modes preserves the scene. Viewpoint is separate from control: the story can follow Hermione while you play Jenn.
 
-### 5. (Optional) Add Canon Lore Anchoring
+## Coauthor: Your Intent, a Little More Ink
 
-Into your Author's Note or a constant-triggered Lorebook at Depth 1 as System, add something like: *It is January 1997, during their sixth year. Align lore, secrets, knowledge, relationships, and events accordingly.*
-
-If additional blacklisting is needed, try adding: *The characters are not yet aware of X, Y, or Z.*
-
-Small note, fewer accidental spoilers. Established story events take precedence wherever your story diverges from canon.
-
-## Features
-
-### Coauthor: Your Intent, a Little More Ink
-
-You know what your character means to do. You don't always want to write every sentence to get them there.
-
-With **Wandlight 1.9 — Coauthor**, a response can be as rough as:
+A response can be as rough as:
 
 > Jenn raises her empty hands and introduces herself. She asks Hermione where they are. She's nervous and trying to keep things peaceful. Keep Hermione as the viewpoint.
 
-The model writes Jenn's supplied actions and words into the scene, adds relevant detail, then develops Hermione's reaction. It can supply natural dialogue, thought, and small next choices within the scene. Your facts, intentions, decisions, and deliberate uncertainty still guide the passage.
+The model renders Jenn's supplied actions and words, then develops Hermione's immediate response from her own knowledge and motives. Jenn's nervousness guides her portrayal without giving Hermione access to her thoughts. The passage stops before Jenn's next unsupplied choice.
 
-Quoted dialogue stays intact by default. If you want it rewritten in the speaker's voice, ask for dialogue polishing. You can also ask for a rewrite only, a particular viewpoint, or a scene cut.
+**Ordinary quoted dialogue is draft material in 2.0.** It can be rephrased in the speaker's voice. Mark wording **exact**, **verbatim**, or **unchanged** when you want to preserve it, including punctuation:
 
-**Standard 1.9** treats your contribution as the turn you have already written and responds to it. **Coauthor** includes that contribution in the finished passage before continuing. Same story, a different division of the writing.
+> Jenn raises her hands. Keep this line verbatim: "I'm Jenn. Where are we?"
 
-See the [preset guide](docs/Presets.md) for examples, exact wording, and Continue/Regenerate behavior.
+For examples, editing directions, and migration details, see the [preset guide](docs/Presets.md).
 
-### Toggleable Modules
+<div align="center"><img src="Images/divider.jpg" width="800"></div>
 
-<div align="center"><img src="Images/toggle-modules.jpg" width="600"></div>
+## Features
 
-Enable or disable modules in SillyTavern's Prompt Manager. Only one module per group (Length, Tense, Perspective) should be active at a time. The screenshot shows an earlier layout; these are the 1.9 defaults in both versions:
+### Characters With Their Own Reasons
 
-| Module | Default | What It Does |
+NPCs have their own priorities, relationships, knowledge, and boundaries. A supplied invitation can be accepted, declined, or met with uncertainty according to the scene. Writing “she agrees” in ordinary draft prose proposes an outcome; it does not establish her agreement.
+
+Routine, unopposed actions can proceed naturally. Independence does not require hostility, an arbitrary obstacle, or a rejection every turn. Warmth, humor, quiet cooperation, and a small answer all have room.
+
+Explicit `((OOC: ...))` setup, corrections, and retcons edit the fiction within their stated scope. A writing direction can also request a rewrite only, a viewpoint, or a stopping point.
+
+### Prose and Individual Voices
+
+Dialogue follows each character's vocabulary, temperament, relationship, and immediate purpose. Concrete detail and varied rhythm develop your shorthand without making every speaker sound like the narrator.
+
+The prose guidance discourages stock gestures, decorative silence, repeated rhetorical corrections, and an extra anecdote or reflection after an exchange has already done its work. A brief reaction or one apt spoken line can complete a turn.
+
+### Knowledge Stays With Its Owner
+
+Private thoughts, unseen actions, lore, and author notes do not become shared character knowledge. Hearing a term does not grant expertise. A character's claim establishes what they said; its truth still depends on the fiction.
+
+When canon is your baseline, established choices can cause proportionate divergence. The preset does not force a canonical ending or erase unrelated events because one thing changed.
+
+### Prompt Manager Defaults
+
+2.0 replaces the older toggle layout. The [1.9 guide](docs/Presets-1.9.md) covers the earlier modules.
+
+| Prompt | Default | What It Does |
 |---|---|---|
-| **Timestamp** | ON | Opens story replies with the fictional weekday, date, time, location, and weather. Carries the scene's clock forward. |
-| **Journey Integrity** | OFF | Real-time pacing. No fast-travelling through the castle. |
-| **Social Realism — Contextual** | ON | Boundaries, trust, and credible cooperation. Resistance needs a reason; ordinary kindness is allowed. |
-| **Character Interiority** | ON | Thoughts, feelings, reasoning, and contradictions shaped by the viewpoint character and the moment. |
-| **Introspective Fragments** | OFF | Rare, psychologically grounded flashes of memory, desire, or fear under emotional pressure. |
-| **Length: Flexible** | ON | Matches length to what happens. Coauthor gives the supplied draft and its development more room. |
-| **Length: Short** | OFF | 3–5 paragraphs. |
-| **Length: Medium** | OFF | 5–10 paragraphs. |
-| **Length: Long** | OFF | 12+ paragraphs. Chapter-length. |
-| **Tense: Past** | ON | Narrates in past tense. |
-| **Tense: Present** | OFF | Narrates in present tense. |
-| **POV: 3rd Limited — Character** | ON | Follows the scene's focal character, including when you use an empty narrator card. |
-| **POV: 3rd Limited — User** | OFF | Follows your character. Standard uses only interior experience you supply; Coauthor can develop it. |
-| **POV: 3rd Omniscient** | OFF | Access to several characters' interiority. Standard still reserves your character's private experience and choices for you. |
-| **POV: 1st Person** | OFF | Narrates as the established focal character using "I." |
-| **Hermione — Molfar Foundation** | ON | A fuller Hermione profile, applied when she participates. Follows your established era, relationships, and alternate characterization. |
-| **Hermione — Voice Examples** | ON | Examples of academic precision, ordinary conversation, disagreement, and shared uncertainty. |
-| **Golden Trio — Legacy** | OFF | Earlier definitions for Harry, Ron, and Hermione, retained for older setups. |
-| **Supporting Cast** | OFF | Definitions for Snape, Draco, Neville, Luna, Ginny, Fred & George, McGonagall, Lupin. |
-| **Villains** | OFF | Definitions for Voldemort, Bellatrix, Umbridge, Lucius Malfoy, Pettigrew. |
+| **Input: Coauthor** | ON | Renders your supplied contribution before the immediate response. |
+| **Input: Inner thoughts** | OFF | Treats ordinary input as private thought and feeling. |
+| **Input: Player character** | OFF | Expands supplied character words, actions, and private experience. |
+| **Length: Flexible** | ON | Matches the beat with no paragraph minimum. |
+| **Length: Short** | OFF | Usually 1–3 developed paragraphs. |
+| **Length: Medium** | OFF | Usually 4–7 developed paragraphs. |
+| **Length: Long** | OFF | Often 8–12 paragraphs for a substantial supplied scene, when warranted. |
+| **Narrative guidance: edit for this story** | ON, empty | Space for your story's viewpoint, tense, language, or style. An Author's Note can also supply these. |
+| **Scene header: day, date, time, location** | ON | Begins new story replies with the fictional weekday, date, 24-hour time, and location. |
 
-Coauthor also enables **Expanded Prose — Coauthor Mode**, **Expanded Prose — Examples**, and **Latest Input — Draft To Render**. Keep all three enabled for the full coauthor behavior. Switch to the standard preset when you want ordinary roleplay ownership.
+Keep the core rendering, voice, interiority, knowledge, ownership, examples, and scene-development prompts enabled. Tense and viewpoint follow your chat; with no established convention, the fallback is past tense and close third person through the principal story character. There are no separate Tense or POV toggles in 2.0.
 
-### Prose Enforcement
+### The Scene's Clock
 
-The Quill Standard, banned clichés, repetition controls, and example guidance live together in a post-history prompt at injection depth 0. Concrete prose, fewer stock gestures, less explaining what the dialogue already told you.
+The enabled header uses one bold line, followed by a blank line:
 
-Standard starts with what happens next. Coauthor renders the newest draft once, then moves forward. Neither needs to retell the last chapter.
+```text
+**Weekday, D Month YYYY | HH:MM | Specific location, broader place**
+```
 
-### Variable-Based Formatting
+It follows the fictional calendar and advances only as events warrant. Weather is no longer a required header field. Pure OOC answers have no story header; Continue appends without inserting another header into the same message.
 
-Length, Tense, and Perspective modules each set a `{{setvar}}` variable that the Formatting prompt reads via `{{getvar}}`. Switching tense, perspective, or length is a single toggle — no prompt editing required.
+### Fresh Ink, Room to Respond
 
-<div align="center"><img src="Images/divider.jpg" width="800"></div>
+A new contribution is rendered once. Regenerate offers an alternative from that contribution; Continue extends the finished passage without replaying it. An empty continuation can develop a small NPC or environmental beat, while still stopping before your next unsupplied choice.
 
-### Characters, Not Checklists
+No compulsory cliffhanger, crisis, closing menu, or OOC handover question. Quiet moments can rest until you supply the next beat.
 
-Hermione's new foundation, adapted from Molfar's profile, makes room for curiosity, warmth, humor, fear, loyalty, and the ability to change her mind. She can correct a mistake without correcting everyone in every conversation. Academic competence doesn't make her an expert in everything.
+## Updating From 1.9
 
-The foundation and voice examples are enabled by default, but apply when Hermione is part of the scene. Your cards, lore, era, and explicit alternate characterization still shape who she is.
+Import 2.0 as its own preset and check its new Prompt Manager layout. Reapply story-specific guidance in **Narrative guidance: edit for this story**, your cards, lore, or Author's Note. The older `{{setvar}}` Length/Tense/Perspective system and bundled Hogwarts character modules are absent.
 
-<div align="center"><img src="Images/charset-trio.jpg" width="600"></div>
+The main behavior changes are stricter player ownership, independent NPC outcomes, dialogue rephrasing unless marked exact, shorter flexible turns, and the four-field scene header. **Input: Player character** still expands your supplied beat; choose [standard 1.9](Presets/Wandlight-1.9.json) if you want your finished turn treated as already written.
 
-**Golden Trio — Legacy** (OFF by default) — the earlier Harry, Ron, and Hermione definitions. Leave this off when using the new Hermione foundation to avoid stacking two different portrayals.
-
-<div align="center"><img src="Images/charset-supporting.jpg" width="600"></div>
-
-**Supporting Cast** (OFF) — Snape, Draco, Neville, Luna, Ginny, Fred & George, McGonagall, Lupin. Toggle on when they appear.
-
-<div align="center"><img src="Images/charset-villains.jpg" width="600"></div>
-
-**Villains** (OFF) — Voldemort, Bellatrix, Umbridge, Lucius Malfoy, Pettigrew. For when the story darkens.
-
-<div align="center"><img src="Images/divider.jpg" width="800"></div>
-
-### Dynamic Canon
-
-<div align="center"><img src="Images/dynamic-canon.jpg" width="600"></div>
-
-The fictional date sets the canon boundary. Characters draw on what they could have learned by then, plus what your story has actually established. Chat history takes precedence where events diverge from the books. A short lore anchor helps keep the era clear.
-
-Timestamps follow the story's calendar, not your computer clock. They preserve the scene's location, time, and conditions until something changes them.
-
-### Fog of Hogwarts
-
-Gossip mutates. Misreadings are natural. A character's guess stays a guess until the evidence supports it. Private thoughts don't become public knowledge because the reader saw them.
-
-### Quill Standard
-
-Cuts hollow atmosphere, epanorthosis, sentient architecture, convenient pathetic fallacy, and the usual suspects. Feelings and uncertainty can reach the page when they belong to the viewpoint. Something fills the silence — describe *that*.
-
-### Fresh Ink Only
-
-Standard begins with new content. Coauthor gives your latest rough contribution its finished telling. Earlier completed passages stay in the past; Continue picks up where the prose left off.
-
-### Chapters That Follow Their Characters
-
-Surprises need a cause. A quiet conversation can stay quiet, and a perfectly ordinary outcome can be the right one. Hogwarts doesn't need an emergency every time someone opens a book.
-
-### Room to Think, Room to Change
-
-Characters can act, hesitate, seek help, test an explanation, or revise it. Intelligence doesn't require permanent composure, and an inconclusive experiment doesn't prove someone wrong.
-
-Friendship survives disagreement. Meaningful events leave consequences, even after the conversation finds its usual rhythm again.
-
-### Character Driver
-
-Characters pursue their own goals, share or withhold information for a reason, and come and go according to their commitments. A small answer or a shared task can carry a turn. No compulsory cliffhanger, no closing menu. The player directs when the scene ends.
-
-For writing examples, viewpoint details, and changes from earlier versions, see [Using the 1.9 Presets](docs/Presets.md).
+See [Using the Presets](docs/Presets.md) for the full 2.0 guide and saved settings, or [Using the 1.9 Presets](docs/Presets-1.9.md) for the retained legacy versions.
 
 ---
 
