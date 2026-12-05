@@ -1,133 +1,72 @@
-<div align="center"><img src="Images/wandlight-banner.jpg" width="800"></div>
+# Wandlight 2.3 Coauthor
 
-# Wandlight
+Wandlight is a SillyTavern preset for roleplay and fanfiction. Write a few notes about your character’s part in a scene. Wandlight asks the model to work those notes into prose, give the other characters room to react, and leave your next choice to you.
 
-A featherweight preset for character-driven roleplay & fanfiction, from Hogwarts to your own setting.
+How closely a reply follows the instructions depends on the model and the story details it can see. You can edit a reply or try another take when it misses something that matters to you.
 
-**[Wandlight 2.0 — Coauthor](Presets/Wandlight-2.0-Coauthor.json)** turns your rough contribution into finished prose, then lets the other characters respond independently. You supply your character's choices; the model gives them expression and develops the immediate scene.
+## Getting started
 
-## Getting Started
-
-### 1. Import the Preset
-
-Pick the version that fits how you write, then import it via SillyTavern's **Presets** panel:
-
-| Preset | How You Play |
-|---|---|
-| [**Wandlight 2.0 — Coauthor**](Presets/Wandlight-2.0-Coauthor.json) | Supply rough narration, dialogue intentions, actions, or private thoughts for your character. The model renders the supplied beat and the world's response, stopping before your next unsupplied choice. |
-| [Wandlight 1.9](Presets/Wandlight-1.9.json) | Write your character's finished words and actions. The model plays the other characters and the world, with bundled Hogwarts foundations. |
-| [Wandlight 1.9 — Coauthor](Presets/Wandlight-1.9-Coauthor.json) | The earlier Hogwarts-focused Coauthor, with broader permission to develop the focal character's next choices. |
-
-The rest of this README describes **2.0 Coauthor**. For the older modules and behavior, see the [1.9 guide](docs/Presets-1.9.md).
-
-### 2. Pick a Model
-
-Your chosen model does the writing; the preset gives it direction. After importing, check your API connection and select the model you intend to use. The export's saved OpenRouter/Gemini choice is not a requirement.
-
-Reasoning effort is saved as Medium, with a 128,000-token context setting and an 8,192-token output limit. Adjust these to your model and scene. The output limit is a ceiling, not a target length.
-
-<div align="left"><img src="Images/reasoning-effort.jpg" width="400"></div>
-
-### 3. Supply Your Story
-
-2.0 supplies no cast, setting, opening, or predetermined plot. Add your character cards, persona, lore, and opening scene, or keep a lightweight Story/Narrator card and establish that context in its setup, your Author's Note, or the chat. Make clear which character you control.
-
-For Hogwarts stories, the [Hermione openers](Openers/Hermione_openers.md) are still available. Supply the era, relevant character information, and any canon boundaries yourself; 2.0 does not include the 1.9 Hermione, Golden Trio, Supporting Cast, or Villains modules.
-
-Establish the fictional date, time, and location for the enabled scene header. For an ongoing story, keep its existing context and continuity.
-
-### 4. Choose Input and Length
-
-In the Prompt Manager, enable **exactly one Input prompt** and **exactly one Length prompt**. The defaults are **Input: Coauthor** and **Length: Flexible**.
-
-| Input Mode | How It Reads Your Contribution |
-|---|---|
-| **Coauthor** (default) | Rough narration, dialogue intentions, actions, and explicitly supplied thoughts become a finished scene beat. |
-| **Inner thoughts** | Ordinary input is your character's private thought or feeling. Quotation marks alone do not make it spoken; explicitly supplied speech and actions keep their form. |
-| **Player character** | Expands your character's supplied words, actions, and explicitly given thoughts or feelings within your stated intent. |
-
-All three modes reserve your next unsupplied voluntary action, dialogue, decision, and private feeling for you. Switching modes preserves the scene. Viewpoint is separate from control: the story can follow Hermione while you play Jenn.
-
-## Coauthor: Your Intent, a Little More Ink
-
-A response can be as rough as:
-
-> Jenn raises her empty hands and introduces herself. She asks Hermione where they are. She's nervous and trying to keep things peaceful. Keep Hermione as the viewpoint.
-
-The model renders Jenn's supplied actions and words, then develops Hermione's immediate response from her own knowledge and motives. Jenn's nervousness guides her portrayal without giving Hermione access to her thoughts. The passage stops before Jenn's next unsupplied choice.
-
-**Ordinary quoted dialogue is draft material in 2.0.** It can be rephrased in the speaker's voice. Mark wording **exact**, **verbatim**, or **unchanged** when you want to preserve it, including punctuation:
-
-> Jenn raises her hands. Keep this line verbatim: "I'm Jenn. Where are we?"
-
-For examples, editing directions, and migration details, see the [preset guide](docs/Presets.md).
-
-<div align="center"><img src="Images/divider.jpg" width="800"></div>
+1. **Import the preset.** Download [Wandlight-2.3-Coauthor.json](Presets/Wandlight-2.3-Coauthor.json). In SillyTavern, use **Import preset** under **Chat Completion Presets**, then select **Wandlight-2.3-Coauthor**.
+2. **Choose your model.** Use your usual Chat Completion connection. The file saves Medium reasoning, a 128,000-token context limit, and an 8,192-token reply limit. Adjust them to what your model supports.
+3. **Set up your story.** Bring your own cast, setting, and opening. Tell the model which character you play and whose point of view you want to follow. Put any preferences for tense, language, or style in `Narrative guidance: edit for this story` or in an Author’s Note. For a Hogwarts story, you can start with one of the [Hermione openers](Openers/Hermione_openers.md).
+4. **Choose how to write your turn.** In **Prompt Manager**, turn on one Input prompt and one Length prompt. **Coauthor** and **Flexible** are on by default. [See the available choices](#input-modes-and-reply-lengths).
 
 ## Features
 
-### Characters With Their Own Reasons
+Select a book cover to open its illustrated lesson.
 
-NPCs have their own priorities, relationships, knowledge, and boundaries. A supplied invitation can be accepted, declined, or met with uncertainty according to the scene. Writing “she agrees” in ordinary draft prose proposes an outcome; it does not establish her agreement.
+### Coauthoring from rough notes
 
-Routine, unopposed actions can proceed naturally. Independence does not require hostility, an arbitrary obstacle, or a rejection every turn. Warmth, humor, quiet cooperation, and a small answer all have room.
+Write what your character does, wants to say, or is thinking. A turn can start with a note like this.
 
-Explicit `((OOC: ...))` setup, corrections, and retcons edit the fiction within their stated scope. A writing direction can also request a rewrite only, a viewpoint, or a stopping point.
+> Mara shows her seal and asks to enter. She worries the watchkeeper will ask about the parcel. Follow the watchkeeper’s point of view.
 
-### Prose and Individual Voices
+The preset asks the model to work Mara’s action and request into the scene. The watchkeeper can respond to what he sees or hears. Mara’s worry stays private, and her next choice is yours. If you want a line kept exactly as written, mark it **verbatim**.
 
-Dialogue follows each character's vocabulary, temperament, relationship, and immediate purpose. Concrete detail and varied rhythm develop your shorthand without making every speaker sound like the narrator.
+<div align="center"><a href="Images/wandlight-2.3-coauthor-illustrated-spread.jpg"><img src="Images/wandlight-2.3-coauthor-gilt-cover.jpg" alt="Open Tallowbee’s Notes on the Proper Enlargement of a Scribble" width="380"></a></div>
 
-The prose guidance discourages stock gestures, decorative silence, repeated rhetorical corrections, and an extra anecdote or reflection after an exchange has already done its work. A brief reaction or one apt spoken line can complete a turn.
+### Character voices and independent choices
 
-### Knowledge Stays With Its Owner
+Two characters can agree to the same invitation and still sound like different people. The preset asks the model to draw on each character’s habits, motives, and circumstances. If your notes say “she agrees,” her agreement is treated as one possible response.
 
-Private thoughts, unseen actions, lore, and author notes do not become shared character knowledge. Hearing a term does not grant expertise. A character's claim establishes what they said; its truth still depends on the fiction.
+<div align="center"><a href="Images/wandlight-2.3-character-voices-illustrated-spread.jpg"><img src="Images/wandlight-2.3-character-voices-illustrated-cover.jpg" alt="Open Dame Brittle’s Rules for Speaking in Nobody Else’s Voice" width="650"></a></div>
 
-When canon is your baseline, established choices can cause proportionate divergence. The preset does not force a canonical ending or erase unrelated events because one thing changed.
+### What characters know and how they learn
 
-### Prompt Manager Defaults
+Seeing a key fall and hearing a clink from behind a wall give two characters different clues. The preset asks the model to keep track of what each person saw, heard, or guessed. It also gives learning room to happen in stages. Following directions with a teacher nearby can be one step toward using a compass alone.
 
-2.0 replaces the older toggle layout. The [1.9 guide](docs/Presets-1.9.md) covers the earlier modules.
+<div align="center"><a href="Images/wandlight-2.3-character-knowledge-illustrated-spread.jpg"><img src="Images/wandlight-2.3-character-knowledge-illustrated-cover.jpg" alt="Open Rumour, Reckoning, and the Use of a Compass" width="352"></a></div>
 
-| Prompt | Default | What It Does |
-|---|---|---|
-| **Input: Coauthor** | ON | Renders your supplied contribution before the immediate response. |
-| **Input: Inner thoughts** | OFF | Treats ordinary input as private thought and feeling. |
-| **Input: Player character** | OFF | Expands supplied character words, actions, and private experience. |
-| **Length: Flexible** | ON | Matches the beat with no paragraph minimum. |
-| **Length: Short** | OFF | Usually 1–3 developed paragraphs. |
-| **Length: Medium** | OFF | Usually 4–7 developed paragraphs. |
-| **Length: Long** | OFF | Often 8–12 paragraphs for a substantial supplied scene, when warranted. |
-| **Narrative guidance: edit for this story** | ON, empty | Space for your story's viewpoint, tense, language, or style. An Author's Note can also supply these. |
-| **Scene header: day, date, time, location** | ON | Begins new story replies with the fictional weekday, date, 24-hour time, and location. |
+### Quiet prose revision
 
-Keep the core rendering, voice, interiority, knowledge, ownership, examples, and scene-development prompts enabled. Tense and viewpoint follow your chat; with no established convention, the fallback is past tense and close third person through the principal story character. There are no separate Tense or POV toggles in 2.0.
+This prompt asks the model to look over the passage as it prepares the reply. It draws attention to repeated details, awkward wording, what the viewpoint character could know, and where to stop. If you want to revise an existing reply, give the model a specific direction, such as `((OOC: Rewrite the last reply in past tense. Keep the events the same.))`.
 
-### The Scene's Clock
+<div align="center"><a href="Images/wandlight-2.3-quiet-prose-revision-illustrated-spread.jpg"><img src="Images/wandlight-2.3-quiet-prose-revision-illustrated-cover.jpg" alt="Open Grell’s Corrections to Grell" width="455"></a></div>
 
-The enabled header uses one bold line, followed by a blank line:
+### Input modes and reply lengths
 
-```text
-**Weekday, D Month YYYY | HH:MM | Specific location, broader place**
-```
+Choose how the model should read your contribution.
 
-It follows the fictional calendar and advances only as events warrant. Weather is no longer a required header field. Pure OOC answers have no story header; Continue appends without inserting another header into the same message.
+| Input | What the prompt asks for |
+|---|---|
+| **Coauthor** (default) | Work your rough narration, dialogue, actions, or supplied thoughts into the scene. |
+| **Inner thoughts** | Treat ordinary input as private thoughts or feelings. Say explicitly when your character speaks aloud. |
+| **Player character** | Expand the words, actions, and thoughts you give for the character you play. |
 
-### Fresh Ink, Room to Respond
+Choose one **Length** prompt as well. **Flexible** (default) gives the moment as much room as it needs. **Short** suggests one to three paragraphs, **Medium** four to seven, and **Long** often eight to twelve for a substantial scene.
 
-A new contribution is rendered once. Regenerate offers an alternative from that contribution; Continue extends the finished passage without replaying it. An empty continuation can develop a small NPC or environmental beat, while still stopping before your next unsupplied choice.
+<div align="center"><a href="Images/wandlight-2.3-prompt-choices-illustrated-spread.jpg"><img src="Images/wandlight-2.3-prompt-choices-full-title-cover.jpg" alt="Open Short, Long, and Astonishingly Long Accounts" width="352"></a></div>
 
-No compulsory cliffhanger, crisis, closing menu, or OOC handover question. Quiet moments can rest until you supply the next beat.
+### Regenerating, continuing, and keeping story time
 
-## Updating From 1.9
+Use **Regenerate** to ask for another take on the same contribution. Use **Continue** to pick up at the end of the current reply. The preset asks the model to carry the scene forward and pause before your next choice.
 
-Import 2.0 as its own preset and check its new Prompt Manager layout. Reapply story-specific guidance in **Narrative guidance: edit for this story**, your cards, lore, or Author's Note. The older `{{setvar}}` Length/Tense/Perspective system and bundled Hogwarts character modules are absent.
+**Scene header** is on by default. Give the scene a fictional date, time, and place in your setup. Wandlight asks for a bold line like this on each new story reply, using the story’s calendar and a 24-hour clock.
 
-The main behavior changes are stricter player ownership, independent NPC outcomes, dialogue rephrasing unless marked exact, shorter flexible turns, and the four-field scene header. **Input: Player character** still expands your supplied beat; choose [standard 1.9](Presets/Wandlight-1.9.json) if you want your finished turn treated as already written.
+> **Friday, 11 April 1902 | 18:40 | East Gate, Bellwick**
 
-See [Using the Presets](docs/Presets.md) for the full 2.0 guide and saved settings, or [Using the 1.9 Presets](docs/Presets-1.9.md) for the retained legacy versions.
+**Continue** adds to the reply under its existing header. You can turn the header off in **Prompt Manager**.
 
----
+<div align="center"><a href="Images/wandlight-2.3-continuation-illustrated-spread.jpg"><img src="Images/wandlight-2.3-continuation-handlettered-cover.jpg" alt="Open A Fool’s Guide to Losing One’s Place in Time" width="550"></a></div>
 
-Enjoy!
+For more examples and ways to give the model direction, see the [Coauthor guide](docs/Presets.md).

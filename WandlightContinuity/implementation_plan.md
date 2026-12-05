@@ -150,7 +150,7 @@ All new files are created under the `WandlightContinuity/` directory at the proj
 ### Configuration File Notes
 
 - `manifest.json` uses `"key": "wandlight_continuity"` and declares `"generate_interceptor"` hook
-- No changes to `Presets/Wandlight-1.3.json` — this extension is independent
+- This extension operates independently of the writing preset.
 - No changes to `README.md` — can be updated in a future pass
 
 [Functions]
