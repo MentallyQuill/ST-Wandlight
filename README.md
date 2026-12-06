@@ -2,7 +2,7 @@
 
 <div align="center"><img src="Images/wandlight-cover-banner-transparent.webp" alt="Gold-tooled book cover with a castle, lake, and school grounds" width="900"></div>
 
-Wandlight 2.3 Coauthor is a SillyTavern preset for roleplay and fanfiction. Write a few notes about your character’s part in a scene. Wandlight asks the model to work those notes into prose, give the other characters room to react, and leave your next choice to you.
+Wandlight 2.3 Coauthor is a roleplay and fanfiction preset for SillyTavern and the [Molfar-Vertep](https://github.com/MolfarWav/Molfar.Vertep) frontend. Write a few notes about your character’s part in a scene. Wandlight asks the model to work those notes into prose, give the other characters room to react, and leave your next choice to you.
 
 How closely a reply follows the instructions depends on the model and the story details it can see. You can edit a reply or try another take when it misses something that matters to you.
 
